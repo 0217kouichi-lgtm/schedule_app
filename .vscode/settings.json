@@ -5,5 +5,13 @@
     "editor.tabSize": 2,
     "editor.insertSpaces": true
   },
-  "rubyLsp.formatter": "rubocop"
+  "[erb]": {
+    "editor.defaultFormatter": "aliariff.vscode-erb-beautify",
+    "editor.formatOnSave": true
+  },
+  "rubyLsp.formatter": "rubocop",
+  "files.associations": {
+    "*.html.erb": "erb"
+  },
+  "vscode-erb-beautify.useBundler": true
 }

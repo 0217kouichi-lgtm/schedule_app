@@ -58,3 +58,7 @@ group :test do
 end
 
 gem "cssbundling-rails", "~> 1.4"
+
+gem "htmlbeautifier", "~> 1.4", group: :development
+
+gem "erb_lint", "~> 0.9.0", group: :development
