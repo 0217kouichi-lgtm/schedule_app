@@ -18,7 +18,7 @@ class PostsController < ApplicationController
   end
 
   def index
-    @posts = Post.order(created_at: :desc)
+    @posts = Post.order(created_at: :asc)
   end
 
   def edit
@@ -44,6 +44,6 @@ class PostsController < ApplicationController
   private
 
     def post_params
-      params.require(:post).permit(:title, :body, :start_date, :end_date)
+      params.require(:post).permit(:title, :body, :start_date, :end_date, :all_day)
     end
 end

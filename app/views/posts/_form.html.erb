@@ -1,0 +1,60 @@
+<div class="container">
+    <div class="row justify-content-center" >
+        <div class="col-12 col-lg-8">
+            <%= form_with model: post do |form| %>
+                <%# エラーメッセージ表示 %>
+                <% if post.errors.any? %>
+                    <div class ="alert alert-danger">
+                        <ul class="mb-0">
+                            <% post.errors.full_messages.each do |msg| %>
+                                <li>
+                                    <%= msg %>
+                                </li>
+                            <% end %>
+
+                        </ul>
+                    </div>
+
+                <% end %>
+                <div>
+                    <div class ="mb-3">
+                        <%= form.label :title, "タイトル", class: "form-label" %>
+                        <%= form.text_field :title, class: "form-control" %>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <%= form.label :start_date, "開始日", class: "form-label" %>
+                                <%= form.date_field :start_date, class: "form-control" %>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <%= form.label :end_date, "終了日", class: "form-label" %>
+                                <%= form.date_field :end_date, class: "form-control" %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <%= form.check_box :all_day, class: "form-check-input" %>
+                        <%= form.label :all_day, "終日の場合はチェックを入れます",
+                            class: "form-check-label" %>
+                    </div>
+
+                    <div class ="mb-3">
+                        <%= form.label :body, "スケジュールメモ", class: "form-label" %>
+                        <%= form.text_area :body, class: "form-control" %>
+                    </div>
+
+                    <%= form.submit "保存", class: "btn btn-primary" %>
+                    <%= link_to "キャンセル", posts_path, class: "btn btn-primary" %>
+                <% end %>
+            </div>
+
+        </div>
+
+    </div>
+</div>
