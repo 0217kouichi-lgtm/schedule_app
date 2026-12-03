@@ -4,28 +4,38 @@
     <title><%= content_for(:title) || "Schedule App" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
     <%= yield :head %>
 
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+
   </head>
 
+
   <body>
-<header>
-  <h1>
-    スケジュール管理アプリ
-  </h1>
-</header>
+    <header>
+      <h1>
+        スケジュール管理アプリ
+      </h1>
+    </header>
 
 
-
+    <%# 作成/編集成功 or 失敗時にフラッシュメッセージを表示 %>
+    <% flash.each do |key, message| %>
+      <div class="position-fixed d-flex justify-content-center bottom-0 start-0 w-100 mb-4 z-1">
+        <div class="text-light text-center d-flex align-items-center justify-content-center w-30 p-3 rounded shadow <%= key.to_s == "alert" ? "bg-danger" : "bg-black" %> ">
+          <%= message %>
+        </div>
+      </div>
+    <% end %>
     <%= yield %>
   </body>
 </html>

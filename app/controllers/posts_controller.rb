@@ -9,6 +9,7 @@ class PostsController < ApplicationController
     if @post.save
       redirect_to posts_path, notice: "スケジュールを登録しました", status: :see_other
     else
+      flash.now[:alert] = "スケジュールの登録に失敗しました"
       render :new, status: :unprocessable_entity
     end
   end
@@ -30,6 +31,8 @@ class PostsController < ApplicationController
     if @post.update(post_params)
       redirect_to posts_path, notice: "スケジュールを更新しました", status: :see_other
     else
+      flash.now[:alert] = "スケジュールの更新に失敗しました"
+
       render :edit, status: :unprocessable_entity
     end
   end
