@@ -3,12 +3,14 @@
     <div class="col-12 col-lg-8">
 
       <%# 一覧に戻るリンク %>
+      <div> 
       <%= link_to "←　一覧に戻る", posts_path,class:"link-primary" %>
+      </div>
 
       <%# タイトルと編集リンク %>
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-4"><%= @post.title %></h1>
-        <%= link_to "編集", edit_post_path(@post),class:"link-primary" %>
+      <div class="d-flex justify-content-between align-items-center p-3">
+        <h1 class="h3"><%= @post.title %></h1>
+        <%= link_to "✎　編集", edit_post_path(@post),class:"btn btn-outline-primary btn-lg fw-bold px-4" %>
       </div>
 
       <%# スケジュールの詳細情報 %>
